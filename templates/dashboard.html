@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dashboard</title>
+
+    <!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>Dashboard</title>
+
+<style>
+    
+
+    body{
+        font-family: Arial, sans-serif;
+        background:#f4f6f9;
+        margin:0;
+        padding:0;
+    }
+
+    .navbar{
+        background:linear-gradient(90deg,#3498db,#2c3e50);
+        color:white;
+        padding:20px;
+        text-align:center;
+        font-size:28px;
+        font-weight:bold;
+    }
+
+    .container{
+        width:75%;
+        margin:40px auto;
+    }
+
+    .card{
+        background:white;
+        padding:35px;
+        border-radius:15px;
+        box-shadow:0px 5px 15px rgba(0,0,0,0.15);
+    }
+
+    h1{
+        margin-top:0;
+        color:#2c3e50;
+    }
+
+    h2{
+        color:#3498db;
+    }
+
+    .project-card{
+        background:#f8f9fa;
+        border-left:6px solid #3498db;
+        padding:20px;
+        border-radius:10px;
+        margin-top:20px;
+    }
+
+    .project-card p{
+        font-size:18px;
+        margin:12px 0;
+    }
+
+    .success-box{
+        background:#d4edda;
+        color:#155724;
+        padding:15px;
+        border-radius:8px;
+        margin-top:20px;
+        font-weight:bold;
+    }
+
+    .btn{
+        display:inline-block;
+        margin-top:15px;
+        padding:12px 25px;
+        color:white;
+        text-decoration:none;
+        border-radius:8px;
+        font-weight:bold;
+    }
+
+    .project-btn{
+        background:#f39c12;
+    }
+
+    .logout{
+        background:#e74c3c;
+    }
+
+    .btn:hover{
+        opacity:0.9;
+    }
+
+</style>
+
+
+</head>
+
+<body>
+
+<div class="navbar">
+    Student Dashboard
+</div>
+
+<div class="container">
+
+
+<div class="card">
+
+    <h1>👋 Welcome {{ student_name }}</h1>
+
+    {% if project %}
+
+    <div class="project-card">
+
+        <h2>📋 Your Selected Project</h2>
+
+        <p><b>Project ID:</b> {{ project[0] }}</p>
+
+        <p><b>Title:</b> {{ project[1] }}</p>
+
+        <p><b>Domain:</b> {{ project[2] }}</p>
+
+        <div class="success-box">
+            ✅ Project Successfully Allocated
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="project-card">
+
+        <h2>📋 No Project Selected Yet</h2>
+
+        <p>Please visit the Project Bank and select a project.</p>
+
+    </div>
+
+    {% endif %}
+
+    <br>
+
+    <a class="btn project-btn" href="/projects">
+        View Project Bank
+    </a>
+
+    <a class="btn logout" href="/logout">
+        Logout
+    </a>
+
+</div>
+
+
+</div>
+<footer style="
+text-align:center;
+padding:20px;
+color:gray;
+font-size:14px;
+margin-top:30px;">
+    Student Project Allocation System
+</footer>
+</body>
+
+
+</html>
+
+
+</body>
+
+</html>

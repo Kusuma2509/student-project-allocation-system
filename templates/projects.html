@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Project Bank</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+            margin:0;
+            padding:0;
+        }
+
+        .navbar{
+            background:#2c3e50;
+            color:white;
+            text-align:center;
+            padding:20px;
+            font-size:24px;
+            font-weight:bold;
+        }
+
+        .container{
+            width:90%;
+            margin:30px auto;
+        }
+
+        .search-box{
+            margin-bottom:20px;
+        }
+
+        .search-input{
+            padding:10px;
+            width:300px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+        }
+
+        th{
+            background:#3498db;
+            color:white;
+            padding:15px;
+        }
+
+        td{
+            padding:12px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+        }
+
+        tr:hover{
+            background:#f1f1f1;
+        }
+
+        .btn{
+            background:#28a745;
+            color:white;
+            border:none;
+            padding:10px 18px;
+            border-radius:5px;
+            cursor:pointer;
+            text-decoration:none;
+        }
+
+        .locked{
+            color:red;
+            font-weight:bold;
+        }
+
+        .selected{
+            color:green;
+            font-weight:bold;
+        }
+
+        .disabled{
+            color:gray;
+            font-weight:bold;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:12px 20px;
+            background:#3498db;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+        }
+
+        .selected-row{
+            background:#d4edda;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+    Project Bank
+</div>
+
+<div class="container">
+
+    <form method="GET" action="/projects" class="search-box">
+
+        <input
+            type="text"
+            name="search"
+            class="search-input"
+            placeholder="Search by Title or Domain"
+            value="{{ search }}">
+
+        <button
+            type="submit"
+            class="btn">
+            Search
+        </button>
+
+    </form>
+
+    <table>
+
+        <tr>
+            <th>Project ID</th>
+            <th>Title</th>
+            <th>Domain</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for project in projects %}
+
+        <tr
+        {% if selected_project and project[0] == selected_project[0] %}
+        class="selected-row"
+        {% endif %}
+        >
+
+            <td>{{ project[0] }}</td>
+            <td>{{ project[1] }}</td>
+            <td>{{ project[2] }}</td>
+            <td>{{ project[4] }}</td>
+
+            <td>
+
+                {% if selected_project and project[0] == selected_project[0] %}
+
+                <span class="selected">
+                    ✅ SELECTED BY YOU
+                </span>
+
+                {% elif selected_project %}
+
+                <span class="disabled">
+                    🔒 DISABLED
+                </span>
+
+                {% elif project[4] == "Available" %}
+
+                <a href="/select_project/{{ project[0] }}">
+                    <button class="btn">
+                        Select
+                    </button>
+                </a>
+
+                {% else %}
+
+                <span class="locked">
+                    Locked
+                </span>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        {% if projects|length == 0 %}
+
+        <tr>
+            <td colspan="5">
+                No Projects Found
+            </td>
+        </tr>
+
+        {% endif %}
+
+    </table>
+
+    <a class="back-btn" href="/dashboard">
+        Back to Dashboard
+    </a>
+
+</div>
+<footer style="
+text-align:center;
+padding:20px;
+color:gray;
+font-size:14px;
+margin-top:30px;">
+    Student Project Allocation System
+</footer>
+</body>
+
+</html>

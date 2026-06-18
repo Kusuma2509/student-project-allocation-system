@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<STYLE>
+    footer{
+    text-align:center;
+    padding:15px;
+    
+    color:gray;
+    font-size:14px;
+    position:fixed;
+    bottom:0;
+    width:100%;
+}
+</STYLE>
+    <title>Project Allocation System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <h1>Project Allocation</h1>
+
+    {% if error %}
+
+    <div style="
+        background:#f8d7da;
+        color:#721c24;
+        padding:12px;
+        border-radius:8px;
+        margin-bottom:15px;
+        text-align:center;
+        font-weight:bold;">
+        Invalid Student ID or Password
+    </div>
+
+    {% endif %}
+
+    <form method="POST" action="/login" autocomplete="off">
+
+        <label>Student ID</label>
+
+        <input type="text"
+               name="student_id"
+               placeholder="Enter Student ID"
+               autocomplete="off">
+
+        <label>Password</label>
+
+        <input type="password"
+               name="password"
+               placeholder="Enter Password"
+               autocomplete="new-password">
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+</div>
+
+<footer>
+    Student Project Allocation System
+</footer>
+</body>
+</html>

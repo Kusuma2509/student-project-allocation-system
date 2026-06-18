@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Confirm Project Selection</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .card{
+            background:white;
+            width:600px;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 0 15px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+            color:#2c3e50;
+        }
+
+        h3{
+            color:#3498db;
+        }
+
+        p{
+            font-size:16px;
+        }
+
+        .btn{
+            padding:12px 25px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        .confirm{
+            background:#28a745;
+            color:white;
+        }
+
+        .cancel{
+            background:#dc3545;
+            color:white;
+            text-decoration:none;
+            padding:12px 25px;
+            border-radius:8px;
+            margin-left:10px;
+        }
+
+        .buttons{
+            margin-top:20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>Confirm Project Selection</h2>
+
+<p style="color:red; font-weight:bold;">
+⚠️ Are you sure you want to select this project?
+</p>
+
+<p>
+Once you confirm this project:
+</p>
+
+<ul>
+    <li>This project will be allocated to you.</li>
+    <li>You can select only ONE project.</li>
+    <li>All other projects will be disabled for your account.</li>
+    <li>You will not be able to change your selection later.</li>
+</ul>
+
+<hr>
+
+<h3>Student Details</h3>
+
+<p>Student ID: {{ student_id }}</p>
+<p>Student Name: {{ student_name }}</p>
+
+<hr>
+
+<h3>Project Details</h3>
+
+<p><b>Project ID:</b> {{ project[0] }}</p>
+<p><b>Title:</b> {{ project[1] }}</p>
+<p><b>Domain:</b> {{ project[2] }}</p>
+<p><b>Description:</b> {{ project[3] }}</p>
+
+        <form action="/confirm_selection/{{ project[0] }}" method="POST">
+
+            <button class="btn confirm" type="submit">
+                Confirm Selection
+            </button>
+
+            <a class="cancel" href="/projects">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
