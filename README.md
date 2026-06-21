@@ -6,24 +6,24 @@ The Student Project Allocation System is a web application developed using Flask
 
 ## Features
 
-> Student Login Authentication ,
-> Invalid Login Validation ,
-> Project Bank ,
-> Project Search ,
-> Project Selection Confirmation ,
-> One Project Per Student ,
-> Project Locking ,
-> Student Dashboard ,
-> Session Management ,
-> Logout Functionality .
+* Student Login Authentication 
+* Invalid Login Validation 
+* Project Bank 
+* Project Search 
+* Project Selection Confirmation 
+* One Project Per Student 
+* Project Locking 
+* Student Dashboard 
+* Session Management 
+* Logout Functionality 
 
 ## Technologies Used
 
-> Python ,
-> Flask ,
-> MySQL ,
-> HTML ,
-> CSS .
+* Python 
+* Flask 
+* MySQL
+* HTML 
+* CSS 
 
 ## Database Tables
 
